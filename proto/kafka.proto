@@ -1,0 +1,20 @@
+syntax = "proto3";
+package kafka;
+option go_package = "github.com/your-username/mini-kafka/gen/kafkapb";
+
+service Broker {
+  rpc CreateTopic(CreateTopicRequest) returns (CreateTopicResponse);
+  rpc ListTopics(ListTopicsRequest) returns (ListTopicsResponse);
+  rpc Publish(PublishRequest) returns (PublishResponse);
+  rpc Fetch(FetchRequest) returns (FetchResponse);
+}
+
+message CreateTopicRequest { string topic = 1; }
+message CreateTopicResponse {}
+message ListTopicsRequest {}
+message ListTopicsResponse { repeated string topics = 1; }
+message PublishRequest { string topic = 1; bytes data = 2; }
+message PublishResponse { int64 offset = 1; }
+message FetchRequest { string topic = 1; int64 offset = 2; int32 limit = 3; }
+message Message { int64 offset = 1; bytes data = 2; }
+message FetchResponse { repeated Message messages = 1; }
